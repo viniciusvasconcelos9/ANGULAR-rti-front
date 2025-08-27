@@ -1,0 +1,536 @@
+<c-tabs [activeItemKey]="0" (activeItemKeyChange)="onTabChange($event)">
+  <c-tabs-list variant="underline-border">
+    <button cTab [itemKey]="0">Cliente</button>
+    <button cTab [itemKey]="1">Monitoramento</button>
+  </c-tabs-list>
+  <c-tabs-content>
+    <c-tab-panel class="p-3" [itemKey]="0">
+      <div *ngIf="client">
+        <div class="header-line">
+          <h1>Detalhes do Cliente</h1>
+          <div class="form-group">
+            <label class="switch">
+              <input type="checkbox" id="active" [(ngModel)]="client.active" name="active">
+              <span class="slider">
+                {{ client.active ? 'Ativo' : 'Inativo' }}
+              </span>
+            </label>
+          </div>
+        </div>
+        
+        <form (ngSubmit)="updateClient()">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" id="name" class="form-control" [(ngModel)]="client.name" name="name">
+          </div>
+          <div class="form-group">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" class="form-control" [(ngModel)]="client.cpf" name="cpf">
+          </div>
+          <div class="form-group">
+            <label for="cellfone">Telefone</label>
+            <input type="text" id="cellfone" class="form-control" [(ngModel)]="client.cellfone" name="cellfone">
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" class="form-control" [(ngModel)]="client.email" name="email">
+          </div>
+          <div class="form-group">
+            <label for="biologicalSex">Sexo Biológico</label>
+            <select id="biologicalSex" class="form-control" [(ngModel)]="client.biologicalSex" name="biologicalSex">
+              <option *ngFor="let sex of biologicalSexEnum" [value]="sex.value">{{ sex.description }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="maritalStatus">Estado Civil</label>
+            <select id="maritalStatus" class="form-control" [(ngModel)]="client.maritalStatus" name="maritalStatus">
+              <option *ngFor="let status of maritalStatusEnum" [value]="status.value">{{ status.description }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="birthday">Data de Nascimento</label>
+            <input type="date" id="birthday" class="form-control" [(ngModel)]="client.birthday" name="birthday">
+          </div>
+          <div class="form-group">
+            <label for="profession">Profissão</label>
+            <input type="text" id="profession" class="form-control" [(ngModel)]="client.profession" name="profession">
+          </div>
+          <div class="form-group">
+            <label for="recommendation">Recomendação</label>
+            <select id="recommendation" class="form-control" [(ngModel)]="client.recommendation" name="recommendation">
+              <option *ngFor="let rec of recommendationEnum" [value]="rec.value">{{ rec.description }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="healthInsurance">Plano de Saúde</label>
+            <input type="text" id="healthInsurance" class="form-control" [(ngModel)]="client.healthInsurance"
+              name="healthInsurance">
+          </div>
+          <div class="form-group">
+            <label for="birthplace">Local de Nascimento</label>
+            <input type="text" id="birthplace" class="form-control" [(ngModel)]="client.birthplace" name="birthplace">
+          </div>
+          <div class="form-group">
+            <label for="educationLevel">Nível de Educação</label>
+            <select id="educationLevel" class="form-control" [(ngModel)]="client.educationLevel" name="educationLevel">
+              <option *ngFor="let edu of educationLevelEnum" [value]="edu.value">{{ edu.description }}</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="caregiverName">Nome do Cuidador</label>
+            <input type="text" id="caregiverName" class="form-control" [(ngModel)]="client.caregiverName"
+              name="caregiverName">
+          </div>
+          <div class="form-group">
+            <label for="caregiverContact">Contato do Cuidador</label>
+            <input type="text" id="caregiverContact" class="form-control" [(ngModel)]="client.caregiverContact"
+              name="caregiverContact">
+          </div>
+          <div class="form-group">
+            <label for="emergencyContactName">Nome do Contato de Emergência</label>
+            <input type="text" id="emergencyContactName" class="form-control" [(ngModel)]="client.emergencyContactName"
+              name="emergencyContactName">
+          </div>
+          <div class="form-group">
+            <label for="emergencyContactFone">Telefone do Contato de Emergência</label>
+            <input type="text" id="emergencyContactFone" class="form-control" [(ngModel)]="client.emergencyContactFone"
+              name="emergencyContactFone">
+          </div>
+          <div class="form-group">
+            <label for="address">Endereço</label>
+            <input type="text" id="address" class="form-control" [(ngModel)]="client.address" name="address">
+          </div>
+          <div class="form-group">
+            <label for="city">Cidade</label>
+            <input type="text" id="city" class="form-control" [(ngModel)]="client.city" name="city">
+          </div>
+          <div class="form-group">
+            <label for="neighborhood">Bairro</label>
+            <input type="text" id="neighborhood" class="form-control" [(ngModel)]="client.neighborhood"
+              name="neighborhood">
+          </div>
+          <div class="form-group">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" class="form-control" [(ngModel)]="client.cep" name="cep">
+          </div>
+          <div class="form-group">
+            <label for="uf">UF</label>
+            <input type="text" id="uf" class="form-control" [(ngModel)]="client.uf" name="uf">
+          </div>
+          <div class="form-group">
+            <label for="classification">Classificação</label>
+            <select id="classification" class="form-control" [(ngModel)]="client.classification" name="classification">
+              <option *ngFor="let classif of classificationEnum" [value]="classif.value">{{ classif.description }}
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" class="form-control" [(ngModel)]="client.status" name="status">
+              <option *ngFor="let stat of statusEnum" [value]="stat.value">{{ stat.description }}</option>
+            </select>
+          </div>
+          <br>
+
+          <br>
+          @if(!loadingUpdateClient){
+          <button type="submit" class="btn btn-primary">Salvar</button>
+          }
+          @else{
+          <div class="loading-spinner mt-3">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only"></span>
+            </div>
+          </div>
+          }
+        </form>
+      </div>
+      <div *ngIf="errorMessage" class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+      <div *ngIf="loading" class="loading-spinner mt-3">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only"></span>
+        </div>
+        <span></span>
+      </div>
+    </c-tab-panel>
+    <c-tab-panel class="p-3" [itemKey]="1">
+      <c-card class="p-2" style="padding: 10px;">
+        <div class="row align-items-center">
+          <div class="col-4">
+            <div class="d-flex justify-content-between">
+              <h6 class="me-2">Nome:</h6>
+              <span>{{ client?.name }}</span>
+            </div>
+            <div class="d-flex justify-content-between">
+              <h6 class="me-2">Idade:</h6>
+              <span>
+                {{ calcularIdade(client?.birthday) }} anos
+              </span>
+            </div>
+            <div class="mb-2 text-end">
+              <div class="d-flex justify-content-between">
+                <h6 class="me-2 mb-0">Classificação:</h6>
+                <span>{{ getClassificationDescription(client?.classification ?? 0) }}</span>
+              </div>
+              <div *ngIf="client" class="small text-body-secondary">
+                {{ getClassificationLegend(client.classification) }}
+              </div>
+            </div>
+            
+            
+            <div class="d-flex justify-content-between">
+              <h6 class="me-2">Status:</h6>
+              <span>{{ getStatusDescription(client?.status ?? 1) }}</span>
+            </div>
+
+            <div>
+              <button class="btn btn-primary w-70" (click)="toggleCreateMonitoring()">
+                <i class="bi bi-plus-lg"></i>
+                Novo Monitoramento
+              </button>
+            </div>
+
+          </div>
+
+          <div class="col-5"></div> <!-- Espaço vazio no meio -->
+
+          <div class="col-3">
+            <div class="metrics-card" (click)="onRowMetricsClick(metrics)">
+              <div class="text-center">
+                <h5>Métricas</h5>
+              </div>
+
+              <hr class="my-2" />
+
+              <ng-container *ngIf="metrics; else noMetrics">
+                <p><strong>• FC:</strong> {{ metrics.trainingHeartRate }}</p>
+                <p><strong>• %:</strong> {{ metrics.trainingHeartPercentage }}</p>
+                <p><strong>• PSE:</strong> {{ metrics.perceivedExertion }}</p>
+              </ng-container>
+
+              <ng-template #noMetrics>
+                <button class="btn btn-primary btn-sm w-50 mx-auto d-block"
+                  (click)="toggleCreateMetrics()">Adicionar</button>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </c-card>
+
+
+      <c-row class="mt-4 justify-content-center">
+        <c-col xs>
+          <c-card class="mb-4">
+            <c-card-header>
+              Monitoramentos
+            </c-card-header>
+            <c-card-body>
+              <div *ngIf="loading" class="loading-spinner mt-3">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="sr-only"></span>
+                </div>
+                <span></span>
+              </div>
+              <div *ngIf="!loading">
+                <div *ngIf="errorMessage" class="alert alert-danger">
+                  {{ errorMessage }}
+                </div>
+                <div *ngIf="!errorMessage">
+                  <table [hover]="true" [responsive]="true" [striped]="true" align="middle" cTable class="mb-0 border">
+                    <thead class="text-nowrap text-truncate">
+                      <tr>
+                        <th class="bg-body-tertiary">Data</th>
+                        <th class="bg-body-tertiary text-truncate">PA Pré Exercício</th>
+                        <th class="bg-body-tertiary">PA Pós Exercício</th>
+                        <th class="bg-body-tertiary text-truncate">SpO2</th>
+                        <th class="bg-body-tertiary">FC Pré Exercício</th>
+                        <th class="bg-body-tertiary">FC Durante</th>
+                        <th class="bg-body-tertiary">FC Pós Exercício</th>
+                        <th class="bg-body-tertiary">Glicemia</th>
+                        <th class="bg-body-tertiary">Observaçoes</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let monitoring of monitorings" (click)="onRowMonitoringClick(monitoring)">
+                        <td>
+                          <div>{{ monitoring.createdAt | date: 'dd/MM/yyyy' : 'UTC' }}</div>
+                        </td>          
+                        <td class="text-truncate">
+                          <div>{{ monitoring.preExerciseBloodPressure }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.postExerciseBloodPressure }}</div>
+                        </td>
+                        <td class="text-truncate">
+                          <div>{{ monitoring.preExerciseSpo2 }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.preExerciseHeartRate }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.duringExerciseHeartRate }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.postExerciseHeartRate }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.bloodGlucose }}</div>
+                        </td>
+                        <td>
+                          <div>{{ monitoring.observations }}</div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <br>
+                  <c-pagination aria-label="Page navigation example">
+                    <li cPageItem>
+                      <a cPageLink (click)="onPageChange(page - 1)" [routerLink]="[]"
+                        [class.disabled]="page === 1">Anterior</a>
+                    </li>
+                    <li cPageItem *ngFor="let pageNum of totalPages">
+                      <a cPageLink (click)="onPageChange(pageNum)" [routerLink]="[]"
+                        [class.active]="page === pageNum">{{ pageNum }}</a>
+                    </li>
+                    <li cPageItem>
+                      <a cPageLink (click)="onPageChange(page + 1)" [routerLink]="[]"
+                        [class.disabled]="page === totalPages.length">Próximo</a>
+                    </li>
+                  </c-pagination>
+                </div>
+              </div>
+            </c-card-body>
+          </c-card>
+        </c-col>
+      </c-row>
+    </c-tab-panel>
+  </c-tabs-content>
+</c-tabs>
+
+<c-toaster class="p-3" position="fixed" [placement]="placement" />
+
+<c-modal #createMonitoringModal alignment="center" id="createMonitoringModal" [visible]="createMonitoringVisible">
+  <c-modal-header>
+    <h5 cModalTitle>Novo Monitoramento</h5>
+    <button (click)="toggleCreateMonitoring()" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form (ngSubmit)="postMonitoring()">
+      <div class="form-group">
+        <label for="createdAt">Data</label>
+        <input type="date" id="createdAt" class="form-control"
+          [(ngModel)]="monitoringFormData.createdAt" name="createdAt">
+      </div>
+      <div class="form-group">
+        <label for="preExerciseBloodPressure">PA Pré Exercício</label>
+        <input type="text" id="preExerciseBloodPressure" class="form-control"
+          [(ngModel)]="monitoringFormData.preExerciseBloodPressure" name="preExerciseBloodPressure">
+      </div>
+      <div class="form-group">
+        <label for="postExerciseBloodPressure">PA Pós Exercício</label>
+        <input type="text" id="postExerciseBloodPressure" class="form-control"
+          [(ngModel)]="monitoringFormData.postExerciseBloodPressure" name="postExerciseBloodPressure">
+      </div>
+      <div class="form-group">
+        <label for="preExerciseSpo2">SpO2 Pré Exercício</label>
+        <input type="text" id="preExerciseSpo2" class="form-control" [(ngModel)]="monitoringFormData.preExerciseSpo2"
+          name="preExerciseSpo2">
+      </div>
+      <div class="form-group">
+        <label for="preExerciseHeartRate">FC Pré Exercício</label>
+        <input type="text" id="preExerciseHeartRate" class="form-control"
+          [(ngModel)]="monitoringFormData.preExerciseHeartRate" name="preExerciseHeartRate">
+      </div>
+      <div class="form-group">
+        <label for="duringExerciseHeartRate">FC Durante</label>
+        <input type="text" id="duringExerciseHeartRate" class="form-control"
+          [(ngModel)]="monitoringFormData.duringExerciseHeartRate" name="duringExerciseHeartRate">
+      </div>
+      <div class="form-group">
+        <label for="postExerciseHeartRate">FC Pós Exercício</label>
+        <input type="text" id="postExerciseHeartRate" class="form-control"
+          [(ngModel)]="monitoringFormData.postExerciseHeartRate" name="postExerciseHeartRate">
+      </div>
+      <div class="form-group">
+        <label for="bloodGlucose">Glicemia</label>
+        <input type="text" id="bloodGlucose" class="form-control" [(ngModel)]="monitoringFormData.bloodGlucose"
+          name="bloodGlucose">
+      </div>
+      <div class="form-group">
+        <label for="observations">Observações</label>
+        <input type="text" id="observations" class="form-control" [(ngModel)]="monitoringFormData.observations"
+          name="observations">
+      </div>
+      <br>
+      @if (loadingCreateMonitoring) {
+      <div class="loading-spinner mt-3">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only"></span>
+        </div>
+      </div>
+      }
+      @else{
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <button (click)="toggleCreateMonitoring()" cButton color="secondary" style="margin-left: 10px;">
+        Fechar
+      </button>
+      }
+
+    </form>
+  </c-modal-body>
+</c-modal>
+
+<c-modal #createMetricsModal alignment="center" id="createMetricsModal" [visible]="createMetricsVisible">
+  <c-modal-header>
+    <h5 cModalTitle>Nova métrica</h5>
+    <button (click)="toggleCreateMetrics()" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form (ngSubmit)="postMetrics()">
+      <div class="form-group">
+        <label for="trainingHeartRate">FC Treino</label>
+        <input type="text" id="trainingHeartRate" class="form-control" [(ngModel)]="metricsFormData.trainingHeartRate"
+          name="trainingHeartRate">
+      </div>
+      <div class="form-group">
+        <label for="trainingHeartPercentage">%</label>
+        <input type="text" id="trainingHeartPercentage" class="form-control"
+          [(ngModel)]="metricsFormData.trainingHeartPercentage" name="trainingHeartPercentage">
+      </div>
+      <div class="form-group">
+        <label for="perceivedExertion">PSE</label>
+        <input type="text" id="perceivedExertion" class="form-control" [(ngModel)]="metricsFormData.perceivedExertion"
+          name="perceivedExertion">
+      </div>
+      <br>
+      @if (loadingCreateMetrics) {
+      <div class="loading-spinner mt-3">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only"></span>
+        </div>
+      </div>
+      }
+      @else{
+      <button type="submit" class="btn btn-primary">Salvar</button>
+      <button (click)="toggleCreateMetrics()" cButton color="secondary" style="margin-left: 10px;">
+        Fechar
+      </button>
+      }
+
+    </form>
+  </c-modal-body>
+</c-modal>
+
+<c-modal id="updateMonitoringModal" [visible]="updateMonitoringVisible"
+  (visibleChange)="handleUpdateMonitoringChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Editar Monitoramento</h5>
+    <button (click)="toggleUpdateMonitoring()" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form [formGroup]="editMonitoringForm" (ngSubmit)="updateMonitoring()">
+      <div class="mb-3">
+        <label for="createdAt" class="form-label">Data</label>
+        <input type="date" id="createdAt" class="form-control"
+          formControlName="createdAt">
+      </div>
+      <div class="mb-3">
+        <label for="preExerciseBloodPressure" class="form-label">PA Pré Exercício</label>
+        <input type="text" id="preExerciseBloodPressure" class="form-control"
+          formControlName="preExerciseBloodPressure" />
+      </div>
+
+      <div class="mb-3">
+        <label for="postExerciseBloodPressure" class="form-label">PA Pós Exercício</label>
+        <input type="text" id="postExerciseBloodPressure" class="form-control"
+          formControlName="postExerciseBloodPressure" />
+      </div>
+
+      <div class="mb-3">
+        <label for="preExerciseSpo2" class="form-label">SpO2</label>
+        <input type="text" id="preExerciseSpo2" class="form-control" formControlName="preExerciseSpo2" />
+      </div>
+
+      <div class="mb-3">
+        <label for="preExerciseHeartRate" class="form-label">FC Pré Exercício</label>
+        <input type="text" id="preExerciseHeartRate" class="form-control" formControlName="preExerciseHeartRate" />
+      </div>
+
+      <div class="mb-3">
+        <label for="duringExerciseHeartRate" class="form-label">FC Durante</label>
+        <input type="text" id="duringExerciseHeartRate" class="form-control"
+          formControlName="duringExerciseHeartRate" />
+      </div>
+
+      <div class="mb-3">
+        <label for="postExerciseHeartRate" class="form-label">FC Pós Exercício</label>
+        <input type="text" id="postExerciseHeartRate" class="form-control" formControlName="postExerciseHeartRate" />
+      </div>
+
+      <div class="mb-3">
+        <label for="bloodGlucose" class="form-label">Glicemia</label>
+        <input type="text" id="bloodGlucose" class="form-control" formControlName="bloodGlucose" />
+      </div>
+
+      <div class="mb-3">
+        <label for="observations" class="form-label">Observações</label>
+        <textarea id="observations" class="form-control" formControlName="observations"></textarea>
+      </div>
+    </form>
+  </c-modal-body>
+  <c-modal-footer>
+    @if(loadingUpdateMonitoring){
+    <div class="loading-spinner mt-3">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only"></span>
+      </div>
+    </div>
+    }@else {
+    <button (click)="toggleUpdateMonitoring()" cButton color="secondary">Fechar</button>
+    <button cButton color="primary" [disabled]="editMonitoringForm.invalid" (click)="updateMonitoring()">Salvar
+      alterações</button>
+    }
+  </c-modal-footer>
+</c-modal>
+
+<c-modal id="updateMetricsModal" [visible]="updateMetricsVisible" alignment="center"
+  (visibleChange)="handleUpdateMetricsChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Editar Metrica</h5>
+    <button (click)="toggleUpdateMetrics()" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form [formGroup]="editMetricsForm" (ngSubmit)="updateMetrics()">
+      <div class="mb-3">
+        <label for="trainingHeartRate" class="form-label">FC</label>
+        <input type="text" id="trainingHeartRate" class="form-control" formControlName="trainingHeartRate" />
+      </div>
+
+      <div class="mb-3">
+        <label for="trainingHeartPercentage" class="form-label">%</label>
+        <input type="text" id="trainingHeartPercentage" class="form-control"
+          formControlName="trainingHeartPercentage" />
+      </div>
+
+      <div class="mb-3">
+        <label for="perceivedExertion" class="form-label">PSE</label>
+        <input type="text" id="perceivedExertion" class="form-control" formControlName="perceivedExertion" />
+      </div>
+    </form>
+  </c-modal-body>
+  <c-modal-footer>
+    @if(loadingUpdateMetrics){
+    <div class="loading-spinner mt-3">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only"></span>
+      </div>
+    </div>
+    }@else {
+    <button (click)="toggleUpdateMetrics()" cButton color="secondary">Fechar</button>
+    <button cButton color="primary" [disabled]="editMetricsForm.invalid" (click)="updateMetrics()">Salvar
+      alterações</button>
+    }
+  </c-modal-footer>
+</c-modal>

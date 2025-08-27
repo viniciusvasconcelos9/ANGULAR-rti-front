@@ -1,0 +1,18 @@
+/* CSS para estilizar a logo */
+.logo-container {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .login-logo {
+    max-width: 200px; /* Ajuste o tamanho da logo conforme necessário */
+    width: 100%;
+    height: auto;
+    opacity: 0.9; /* Suaviza a imagem */
+    transition: opacity 0.3s ease; /* Animação ao passar o mouse */
+  }
+  
+  .login-logo:hover {
+    opacity: 1; /* Aumenta a opacidade ao passar o mouse */
+  }
+  

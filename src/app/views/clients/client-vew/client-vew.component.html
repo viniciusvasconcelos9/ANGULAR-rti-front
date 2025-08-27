@@ -1,0 +1,269 @@
+<button cButton color="primary" [cModalToggle]="modalLg.id" class="d-flex align-items-center gap-2 px-4 py-2">
+  <i class="bi bi-plus-lg"></i> <!-- ícone Bootstrap Icons -->
+  Novo Cliente
+</button>
+
+<br>
+
+<c-modal #modalLg id="modalLg" size="lg" [visible]="toggleCreateClienteModal">
+  <c-modal-header>
+    <h5 cModalTitle>Adicionar novo cliente</h5>
+  </c-modal-header>
+  <c-modal-body>
+    <form cForm class="row g-3" (ngSubmit)="onSubmit()">
+      <c-col [md]="6">
+        <label cLabel for="name">Nome Completo</label>
+        <input cFormControl id="name" type="text" [(ngModel)]="formData.name" name="name" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="cpf">CPF</label>
+        <input cFormControl id="cpf" type="text" [(ngModel)]="formData.cpf" name="cpf" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="cellfone">Celular</label>
+        <input cFormControl id="cellfone" type="text" [(ngModel)]="formData.cellfone" name="cellfone" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="email">Email</label>
+        <input cFormControl id="email" type="email" [(ngModel)]="formData.email" name="email" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="biologicalSex">Sexo Biológico</label>
+        <select cSelect id="biologicalSex" [(ngModel)]="formData.biologicalSex" name="biologicalSex" required>
+          <option *ngFor="let sex of biologicalSexEnum" [value]="sex.value">{{ sex.description }}</option>
+        </select>
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="maritalStatus">Estado Civil</label>
+        <select cSelect id="maritalStatus" [(ngModel)]="formData.maritalStatus" name="maritalStatus" required>
+          <option *ngFor="let status of maritalStatusEnum" [value]="status.value">{{ status.description }}</option>
+        </select>
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="birthday">Data de Nascimento</label>
+        <input cFormControl id="birthday" type="date" [(ngModel)]="formData.birthday" name="birthday" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="profession">Profissão</label>
+        <input cFormControl id="profession" type="text" [(ngModel)]="formData.profession" name="profession" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="recommendation">Recomendação</label>
+        <select cSelect id="recommendation" [(ngModel)]="formData.recommendation" name="recommendation" required>
+          <option *ngFor="let rec of recommendationEnum" [value]="rec.value">{{ rec.description }}</option>
+        </select>
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="healthInsurance">Plano de Saúde</label>
+        <input cFormControl id="healthInsurance" type="text" [(ngModel)]="formData.healthInsurance"
+          name="healthInsurance" />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="birthplace">Local de Nascimento</label>
+        <input cFormControl id="birthplace" type="text" [(ngModel)]="formData.birthplace" name="birthplace" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="educationLevel">Nível de Educação</label>
+        <select cSelect id="educationLevel" [(ngModel)]="formData.educationLevel" name="educationLevel" required>
+          <option *ngFor="let edu of educationLevelEnum" [value]="edu.value">{{ edu.description }}</option>
+        </select>
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="caregiverName">Nome do Cuidador</label>
+        <input cFormControl id="caregiverName" type="text" [(ngModel)]="formData.caregiverName" name="caregiverName" />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="caregiverContact">Contato do Cuidador</label>
+        <input cFormControl id="caregiverContact" type="text" [(ngModel)]="formData.caregiverContact"
+          name="caregiverContact" />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="emergencyContactName">Nome do Contato de Emergência</label>
+        <input cFormControl id="emergencyContactName" type="text" [(ngModel)]="formData.emergencyContactName"
+          name="emergencyContactName" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="emergencyContactFone">Telefone do Contato de Emergência</label>
+        <input cFormControl id="emergencyContactFone" type="text" [(ngModel)]="formData.emergencyContactFone"
+          name="emergencyContactFone" required />
+      </c-col>
+      <c-col [xs]="12">
+        <label cLabel for="address">Endereço</label>
+        <input cFormControl id="address" type="text" [(ngModel)]="formData.address" name="address" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="city">Cidade</label>
+        <input cFormControl id="city" type="text" [(ngModel)]="formData.city" name="city" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="neighborhood">Bairro</label>
+        <input cFormControl id="neighborhood" type="text" [(ngModel)]="formData.neighborhood" name="neighborhood"
+          required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="cep">CEP</label>
+        <input cFormControl id="cep" type="text" [(ngModel)]="formData.cep" name="cep" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="uf">UF</label>
+        <input cFormControl id="uf" type="text" [(ngModel)]="formData.uf" name="uf" required />
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="classification">Classificação</label>
+        <select cSelect id="classification" [(ngModel)]="formData.classification" name="classification" required>
+          <option *ngFor="let classif of classificationEnum" [value]="classif.value">{{ classif.description }}</option>
+        </select>
+      </c-col>
+      <c-col [md]="6">
+        <label cLabel for="status">Status</label>
+        <select cSelect id="status" [(ngModel)]="formData.status" name="status" required>
+          <option *ngFor="let stat of statusEnum" [value]="stat.value">{{ stat.description }}</option>
+        </select>
+      </c-col>
+      <c-col [xs]="12">
+        <c-form-check>
+          <input cFormCheckInput id="active" [(ngModel)]="formData.active" name="active" type="checkbox" />
+          <label cFormCheckLabel for="active">Ativo</label>
+        </c-form-check>
+      </c-col>
+      <c-col [xs]="12">
+        <div class="container mt-3">
+          @if(!loadingCreateCliente){
+          <button cButton type="submit" style="margin-right: 10px;">Enviar</button>
+          <button [cModalToggle]="modalLg.id" cButton color="secondary">Fechar</button>
+          }
+          @else {
+          <div class="loading-spinner mt-3">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only"></span>
+            </div>
+          </div>
+          }
+        </div>
+      </c-col>
+    </form>
+
+  </c-modal-body>
+</c-modal>
+
+<c-toaster class="p-3" position="fixed" [placement]="placement" />
+
+
+<c-row class="mt-4 justify-content-center">
+  <c-col xs>
+
+    
+    
+    <c-card class="mb-4">
+      <c-card-header>
+        Clientes
+      </c-card-header>
+      <c-card-body>
+        <div *ngIf="loading" class="loading-spinner mt-3">
+          <div class="spinner-border text-primary" role="status">
+            <span class="sr-only"></span>
+          </div>
+          <span></span>
+        </div>
+        <div *ngIf="!loading">
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+          <div *ngIf="!errorMessage">
+            <c-input-group class="mb-3">
+              <input aria-describedby="button-addon2" cFormControl [(ngModel)]="searchTerm"
+                placeholder="Buscar Cliente" />
+              <button cButton color="secondary" id="button-addon2" type="button" variant="outline"
+                (click)="getAllClientsPaginated(page)">
+                Buscar
+              </button>
+            </c-input-group>
+
+            <c-button-group aria-label="Basic example" role="group" class="pb-3">
+              <button cButton [color]="activeFilter === true ? 'secondary' : 'light'"
+                (click)="setStatusFilter(true)">Ativo</button>
+              <button cButton [color]="activeFilter === false ? 'secondary' : 'light'"
+                (click)="setStatusFilter(false)">Inativo</button>
+              <button cButton [color]="activeFilter === null ? 'secondary' : 'light'"
+                (click)="setStatusFilter(null)">Todos</button>
+            </c-button-group>
+
+            <table [hover]="true" [responsive]="true" [striped]="true" align="middle" cTable class="mb-0 border">
+              <thead class="text-nowrap text-truncate">
+                <tr>
+                  <th class="bg-body-primary">Nome</th>
+                  <th class="bg-body-primary text-truncate">Telefone</th>
+                  <th class="bg-body-primary">Data de nascimento</th>
+                  <th class="bg-body-primary">Classificação</th>
+                  <th class="bg-body-primary text-truncate">Status</th>
+                  <th class="bg-body-primary">Ativo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let client of clients" (click)="onRowClick(client)">
+                  <td>
+                    <div>{{ client.name }}</div>
+                    <div class="small text-body-secondary text-nowrap">
+                      <span>
+                        Registro: {{ formatDate(client.createdAt) }}
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-truncate">
+                    <div>{{ formatPhoneNumber(client.cellfone) }}</div>
+                  </td>
+                  <td class="text-truncate">
+                    <div>{{ formatDate(client.birthday) }}</div>
+                    <div class="small text-body-secondary text-nowrap">
+                      <span>
+                        Idade: {{ calcularIdade(client.birthday) }} anos
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-truncate">
+                    <div>{{ getClassificationDescription(client.classification) }}</div>
+                    <div class="small text-body-secondary text-nowrap">
+                      <span>
+                        {{ getClassificationLegend(client.classification) }}
+                      </span>
+                    </div>
+                  </td>
+                  <td class="text-truncate">
+                    <div>{{ client.statusDescription }}</div>
+                  </td>
+                  <td>
+                    <span class="badge px-3 py-1 text-white fw-semibold text-nowrap" [ngClass]="{
+                          'bg-success': client.active,
+                          'bg-danger': !client.active
+                        }">
+                      {{ client.active ? 'Sim' : 'Não' }}
+                    </span>
+                  </td>
+
+                </tr>
+              </tbody>
+            </table>
+            <br>
+            <c-pagination aria-label="Page navigation example">
+
+              <li cPageItem>
+                <a cPageLink (click)="onPageChange(page - 1)" [routerLink]="[]"
+                  [class.disabled]="page === 1">Anterior</a>
+              </li>
+              <li cPageItem *ngFor="let pageNum of totalPages">
+                <a cPageLink (click)="onPageChange(pageNum)" [routerLink]="[]" [class.active]="page === pageNum">{{
+                  pageNum }}</a>
+              </li>
+              <li cPageItem>
+                <a cPageLink (click)="onPageChange(page + 1)" [routerLink]="[]"
+                  [class.disabled]="page === totalPages.length">Próximo</a>
+              </li>
+
+            </c-pagination>
+
+          </div>
+        </div>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>

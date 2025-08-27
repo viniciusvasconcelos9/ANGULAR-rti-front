@@ -1,0 +1,27 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "type": "firefox",
+        "request": "launch",
+        "name": "Angular Debug",
+        "url": "http://localhost:4200",
+        "webRoot": "${workspaceFolder}",
+        "pathMappings": [
+          {
+            "url": "http://localhost:4200/src/app/layout",
+            "path": "${workspaceFolder}/src/app/containers"
+          },
+          {
+            "url": "http://localhost:10000/src",
+            "path": "${workspaceFolder}/src"
+          },
+          {
+            "url": "webpack:///",
+            "path": "${workspaceFolder}"
+          }
+        ]
+      }
+    ]
+  }
+  

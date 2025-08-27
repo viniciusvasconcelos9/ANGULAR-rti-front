@@ -1,0 +1,38 @@
+<div class="bg-light dark:bg-transparent min-vh-100 d-flex flex-row align-items-center">
+  <c-container>
+    <c-row class="justify-content-center">
+      <c-col lg="7" md="9" xl="6">
+        <c-card class="mx-4">
+          <c-card-body class="p-4">
+            <form cForm (ngSubmit)="postUser()">
+              <h1>Registre-se</h1>
+              <p class="text-body-secondary">Crie a sua conta.</p>
+              <c-input-group class="mb-3">
+                <span cInputGroupText>&#64;</span>
+                <input autoComplete="email" cFormControl placeholder="Email" [(ngModel)]="newUser.login" name="login"/>
+              </c-input-group>
+              <c-input-group class="mb-3">
+                <span cInputGroupText>
+                  <svg cIcon name="cilLockLocked"></svg>
+                </span>
+                <input autoComplete="new-password" cFormControl placeholder="Senha" type="password" [(ngModel)]="newUser.password"name="password"/>
+              </c-input-group>
+              <div class="d-grid">
+                <button cButton color="success" type="submit" [disabled]="loading">Criar Usuário</button>
+              </div>
+              <div *ngIf="loading" class="loading-spinner mt-3">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only"></span>
+                </div>
+                <span></span>
+              </div>
+              <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+                {{ errorMessage }}
+              </div>
+            </form>
+          </c-card-body>
+        </c-card>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>
